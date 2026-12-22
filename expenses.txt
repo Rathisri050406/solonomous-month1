@@ -1,0 +1,4 @@
+Food 200
+Transport 100
+Entertainment 150
+Snacks 50
