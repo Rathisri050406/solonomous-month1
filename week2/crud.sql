@@ -1,5 +1,5 @@
 SELECT * FROM departments;
-INSERT INTO departments (name) VALUES ('HR');
+INSERT INTO departments (name) VALUES ('HR'),('IT'),('Finance');
 INSERT INTO employees (name, email, salary, department_id)
 VALUES ('Rathi', 'rathi@test.com', 50000, 1),
        ('John Doe', 'john.doe@test.com', 60000, 2),
