@@ -71,3 +71,28 @@ def get_db_employees():
                 })
 
     return result
+
+
+@app.get("/db/employees/{emp_id}")
+def get_db_employee(emp_id: int):
+    with get_connection() as conn:
+        with conn.cursor() as cur:
+            cur.execute(
+                "SELECT id, name, salary FROM employees WHERE id = %s",
+                (emp_id,)
+            )
+            row = cur.fetchone()
+
+            if row is None:
+                raise HTTPException(
+                    status_code=404,
+                    detail="Employee not found"
+                )
+
+            result = {
+                "id": row[0],
+                "name": row[1],
+                "salary": row[2]
+            }
+
+    return result
