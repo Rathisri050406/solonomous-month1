@@ -5,7 +5,7 @@ from sqlalchemy import create_engine, select
 from sqlalchemy.engine import URL
 from sqlalchemy.orm import Session
 
-from models import Employee
+from models import Employee, Department
 
 
 # Step 1: Create database URL
@@ -37,5 +37,17 @@ with Session(engine) as session:
             "| Name:", emp.name,
             "| Email:", emp.email,
             "| Salary:", emp.salary,
-            "| Department ID:", emp.department_id
+            "| Department:",
+            emp.department.name if emp.department else "No department"
         )
+
+    # Step 6: Fetch all departments
+    departments = session.scalars(select(Department)).all()
+
+    print("\nDEPARTMENT AND EMPLOYEES")
+
+    for dept in departments:
+        print("\nDepartment:", dept.name)
+
+        for emp in dept.employees:
+            print("  Employee:", emp.name)
